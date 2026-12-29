@@ -1,0 +1,9 @@
+variable "name" { type = string }
+variable "role" { type = string }
+variable "location" { type = string }
+variable "address_space" { type = string }
+variable "instances" { type = number }
+variable "vm_size" { type = string }
+variable "ssh_public_key" { type = string }
+variable "dns_label" { type = string }
+variable "tags" { type = map(string) }

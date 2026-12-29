@@ -1,0 +1,24 @@
+#cloud-config
+package_update: true
+packages:
+  - nginx
+write_files:
+  - path: /var/www/site/index.html
+    content: |
+      <!doctype html>
+      <title>Azure DR</title>
+      <h1>Served from the ${role} region</h1>
+      <p>${location}</p>
+  - path: /etc/nginx/conf.d/site.conf
+    content: |
+      server {
+        listen 80 default_server;
+        root /var/www/site;
+        location = /health {
+          default_type text/plain;
+          return 200 "ok\n";
+        }
+      }
+runcmd:
+  - rm -f /etc/nginx/sites-enabled/default
+  - systemctl restart nginx
