@@ -1,4 +1,3 @@
-# The global layer has its own resource group, apart from both regions.
 resource "azurerm_resource_group" "global" {
   name     = "rg-${var.name}-global"
   location = var.secondary_location
@@ -16,7 +15,6 @@ resource "azurerm_traffic_manager_profile" "this" {
     ttl           = 30
   }
 
-  # Three failed probes after the first one, 10 seconds apart.
   monitor_config {
     protocol                     = "HTTP"
     port                         = 80
@@ -33,7 +31,6 @@ resource "azurerm_traffic_manager_azure_endpoint" "primary" {
   target_resource_id = module.primary.public_ip_id
   priority           = 1
 
-  # The failover scripts switch this on and off.
   lifecycle {
     ignore_changes = [enabled]
   }
@@ -46,7 +43,6 @@ resource "azurerm_traffic_manager_azure_endpoint" "secondary" {
   priority           = 2
 }
 
-# ---------- Alert when an endpoint goes down ----------
 resource "azurerm_monitor_action_group" "email" {
   name                = "ag-${var.name}"
   resource_group_name = azurerm_resource_group.global.name

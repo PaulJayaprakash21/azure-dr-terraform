@@ -8,7 +8,6 @@ locals {
   unique = "${var.name}${random_string.suffix.result}"
 }
 
-# The same module builds both regions, so they cannot drift apart.
 module "primary" {
   source = "./modules/regional-stack"
 

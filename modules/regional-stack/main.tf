@@ -96,7 +96,6 @@ resource "azurerm_lb_rule" "http" {
   disable_outbound_snat          = true
 }
 
-# The VMs need outbound access to install nginx.
 resource "azurerm_lb_outbound_rule" "internet" {
   name                     = "internet"
   loadbalancer_id          = azurerm_lb.this.id
@@ -153,7 +152,6 @@ resource "azurerm_linux_virtual_machine_scale_set" "web" {
     }
   }
 
-  # The failover scripts change the count during a drill.
   lifecycle {
     ignore_changes = [instances]
   }

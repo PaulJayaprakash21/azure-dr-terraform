@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Move users to the secondary region.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

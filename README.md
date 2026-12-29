@@ -19,13 +19,13 @@ You need the Azure CLI, Terraform and an SSH key at `~/.ssh/id_rsa.pub`.
 
 ```bash
 az login
-cp terraform.tfvars.example terraform.tfvars   # add your values
+cp terraform.tfvars.example terraform.tfvars
 terraform init
 terraform apply
 terraform output app_url
 ```
 
-Give the VMs a few minutes to install nginx. The page shows which region served it.
+`terraform.tfvars` holds the subscription ID and the alert email. Give the VMs a few minutes to install nginx. The page shows which region served it.
 
 ## Recovery runbook
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Show which region is serving users and the health of both.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

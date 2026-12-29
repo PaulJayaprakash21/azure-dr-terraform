@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Return users to the primary region.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
